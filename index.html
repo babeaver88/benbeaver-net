@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="acoustic-timber">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ben Beaver | Operations & Systems</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--surface-primary);
+      color: var(--text-on-primary);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-surface, .theme-structural, .theme-accent, .theme-border {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    [data-theme="acoustic-timber"] {
+      --surface-primary: #F7F4EF;
+      --structural-secondary: #8C583A;
+      --accent-cta: #5E3A87;
+      --neutral-50: #FAF8F5;
+      --neutral-100: #F1ECE4;
+      --neutral-200: #E2D9CC;
+      --neutral-300: #C9BCAE;
+      --neutral-400: #9E8E7E;
+      --neutral-500: #756658;
+      --neutral-600: #5C4F44;
+      --neutral-700: #453B33;
+      --neutral-800: #2E2722;
+      --neutral-900: #1A1613;
+      --text-on-primary: #2E2722;
+      --text-on-structural: #FAF8F5;
+      --text-on-accent: #FAF8F5;
+      --muted-text: #756658;
+      --card-bg: #FAF8F5;
+    }
+
+    [data-theme="utility-cobalt"] {
+      --surface-primary: #F8FAFC;
+      --structural-secondary: #DCE4EE;
+      --accent-cta: #1B4FD8;
+      --neutral-50: #F8FAFC;
+      --neutral-100: #EEF2F6;
+      --neutral-200: #D8E0E8;
+      --neutral-300: #B7C3D0;
+      --neutral-400: #7B8A9B;
+      --neutral-500: #556577;
+      --neutral-600: #3E4C5C;
+      --neutral-700: #293440;
+      --neutral-800: #182029;
+      --neutral-900: #0E1318;
+      --text-on-primary: #182029;
+      --text-on-structural: #182029;
+      --text-on-accent: #FFFFFF;
+      --muted-text: #556577;
+      --card-bg: #FFFFFF;
+    }
+
+    [data-theme="field-cooler"] {
+      --surface-primary: #14171A;
+      --structural-secondary: #22272D;
+      --accent-cta: #E04848;
+      --neutral-50: #F4F6F8;
+      --neutral-100: #DCE2E8;
+      --neutral-200: #B8C2CC;
+      --neutral-300: #8D99A6;
+      --neutral-400: #66727E;
+      --neutral-500: #4B5560;
+      --neutral-600: #363E47;
+      --neutral-700: #252B32;
+      --neutral-800: #1A1F24;
+      --neutral-900: #101316;
+      --text-on-primary: #F4F6F8;
+      --text-on-structural: #DCE2E8;
+      --text-on-accent: #101316;
+      --muted-text: #8D99A6;
+      --card-bg: #1A1F24;
+    }
+
+    [data-theme="safety-tee"] {
+      --surface-primary: #F6F5F2;
+      --structural-secondary: #2F3E52;
+      --accent-cta: #C84B00;
+      --neutral-50: #FAF9F7;
+      --neutral-100: #EFECE6;
+      --neutral-200: #DDD7CD;
+      --neutral-300: #BFB7AA;
+      --neutral-400: #91887B;
+      --neutral-500: #665E54;
+      --neutral-600: #4C463F;
+      --neutral-700: #35312C;
+      --neutral-800: #221F1C;
+      --neutral-900: #13110F;
+      --text-on-primary: #221F1C;
+      --text-on-structural: #FAF9F7;
+      --text-on-accent: #FFFFFF;
+      --muted-text: #665E54;
+      --card-bg: #FAF9F7;
+    }
+
+    [data-theme="apothecary-amber"] {
+      --surface-primary: #F5F2EC;
+      --structural-secondary: #E6DEC8;
+      --accent-cta: #9A6700;
+      --neutral-50: #FAF9F6;
+      --neutral-100: #EFECE4;
+      --neutral-200: #DDD6C6;
+      --neutral-300: #C2B8A3;
+      --neutral-400: #968B76;
+      --neutral-500: #6B6253;
+      --neutral-600: #524A3E;
+      --neutral-700: #3B352C;
+      --neutral-800: #26221C;
+      --neutral-900: #151310;
+      --text-on-primary: #26221C;
+      --text-on-structural: #26221C;
+      --text-on-accent: #FFFFFF;
+      --muted-text: #6B6253;
+      --card-bg: #FAF9F6;
+    }
+
+    [data-theme="red-line"] {
+      --surface-primary: #F4F5F7;
+      --structural-secondary: #2B333E;
+      --accent-cta: #B91C1C;
+      --neutral-50: #F9FAFB;
+      --neutral-100: #ECEEF2;
+      --neutral-200: #D5D9E0;
+      --neutral-300: #B1B8C4;
+      --neutral-400: #7B8494;
+      --neutral-500: #555E6D;
+      --neutral-600: #3F4754;
+      --neutral-700: #2B333E;
+      --neutral-800: #1B2129;
+      --neutral-900: #0F1318;
+      --text-on-primary: #1B2129;
+      --text-on-structural: #F9FAFB;
+      --text-on-accent: #FFFFFF;
+      --muted-text: #555E6D;
+      --card-bg: #FFFFFF;
+    }
+
+    [data-theme="monospace-ledger"] {
+      --surface-primary: #FFFFFF;
+      --structural-secondary: #ECEAE4;
+      --accent-cta: #1F4E78;
+      --neutral-50: #FAFAFA;
+      --neutral-100: #F2F1EE;
+      --neutral-200: #DFDDD7;
+      --neutral-300: #C2BFB7;
+      --neutral-400: #8D8980;
+      --neutral-500: #636059;
+      --neutral-600: #4A4843;
+      --neutral-700: #33322E;
+      --neutral-800: #1F1E1B;
+      --neutral-900: #11110F;
+      --text-on-primary: #1F1E1B;
+      --text-on-structural: #1F1E1B;
+      --text-on-accent: #FFFFFF;
+      --muted-text: #636059;
+      --card-bg: #FAFAFA;
+    }
+
+    .switcher-btn[aria-pressed="true"] {
+      border-color: var(--accent-cta);
+      box-shadow: 0 0 0 2px var(--accent-cta);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:opacity-90">
+
+  <!-- =========================================================================
+       STICKY HEADER: Navigation + Live Palette Switcher
+       ========================================================================= -->
+  <header class="sticky top-0 z-50 theme-border border-b backdrop-blur-md"
+          style="background-color: var(--surface-primary); border-color: var(--neutral-200);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm"
+               style="background-color: var(--accent-cta); color: var(--text-on-accent);">
+            BB
+          </div>
+          <div>
+            <p class="text-sm font-semibold leading-tight">benbeaver.net</p>
+            <p class="text-xs leading-tight" style="color: var(--muted-text);" id="active-theme-meta">
+              Acoustic Timber & Studio Cream
+            </p>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-5 text-sm font-medium">
+          <a href="#about" class="hover:opacity-75 transition">About</a>
+          <a href="#projects" class="hover:opacity-75 transition">Projects</a>
+          <a href="#notes" class="hover:opacity-75 transition">Notes</a>
+          <a href="#contact" class="hover:opacity-75 transition">Contact</a>
+          <a href="palette-lab.html"
+             class="px-3 py-1.5 rounded-lg text-xs font-semibold transition hover:opacity-90"
+             style="background-color: var(--accent-cta); color: var(--text-on-accent);">
+            Palette Lab →
+          </a>
+        </nav>
+      </div>
+
+      <!-- Compact Palette Switcher -->
+      <div class="flex flex-wrap items-center gap-2 pt-2 theme-border border-t" style="border-color: var(--neutral-200);">
+        <span class="text-xs font-medium mr-1" style="color: var(--muted-text);">Theme:</span>
+        <div id="switcher-buttons" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- =======================================================================
+         HERO SECTION
+         ======================================================================= -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-14 md:pt-20 md:pb-16">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-6 theme-border border"
+              style="background-color: var(--card-bg); border-color: var(--neutral-200); color: var(--text-on-primary);">
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-cta);"></span>
+          Operations Assistant | Tech Enthusiast
+        </span>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight mb-6">
+          Benjamin Anthony Beaver II
+        </h1>
+
+        <p class="text-lg sm:text-xl leading-relaxed mb-8" style="color: var(--muted-text);">
+          Operations &amp; systems thinker focused on building practical workflows, exploring
+          <span class="font-semibold" style="color: var(--accent-cta);">financial markets</span>,
+          and continuous personal development.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#projects"
+             class="px-5 py-3 rounded-lg text-sm font-semibold shadow-sm hover:opacity-90 transition"
+             style="background-color: var(--accent-cta); color: var(--text-on-accent);">
+            View Projects
+          </a>
+          <a href="palette-lab.html"
+             class="px-5 py-3 rounded-lg text-sm font-semibold theme-border border hover:opacity-80 transition"
+             style="border-color: var(--neutral-300); color: var(--text-on-primary);">
+            Open Palette Lab
+          </a>
+          <a href="#contact"
+             class="px-5 py-3 rounded-lg text-sm font-semibold theme-border border hover:opacity-80 transition"
+             style="border-color: var(--neutral-300); color: var(--text-on-primary);">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         ABOUT SECTION
+         ======================================================================= -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="rounded-2xl p-6 sm:p-8 theme-surface theme-border border"
+           style="background-color: var(--card-bg); border-color: var(--neutral-200);">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--accent-cta);">
+          About
+        </span>
+        <h2 class="text-2xl font-bold tracking-tight mb-4">Operations, Systems &amp; Curiosity</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm leading-relaxed" style="color: var(--muted-text);">
+          <p>
+            I work in operations and systems, where clear processes, reliable tooling, and attention to detail turn messy day-to-day work into repeatable outcomes.
+          </p>
+          <p>
+            Outside of work, I spend my time studying financial markets, automating everyday tasks with Python, and experimenting with clean web design and color systems.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PROJECTS SECTION
+         ======================================================================= -->
+    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-6">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--accent-cta);">
+            Projects
+          </span>
+          <h2 class="text-2xl font-bold tracking-tight">What I'm Working On</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Featured Project: Palette Lab -->
+        <article class="rounded-2xl p-6 sm:p-7 theme-structural flex flex-col justify-between shadow-sm"
+                 style="background-color: var(--structural-secondary); color: var(--text-on-structural);">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider opacity-80 mb-3">
+              Design Systems
+            </span>
+            <h3 class="text-xl font-bold mb-2">Brand &amp; Web Palette Lab</h3>
+            <p class="text-sm leading-relaxed opacity-90">
+              An interactive 60-30-10 color system tester with 7 WCAG AA (4.5:1+) palettes, live UI component checks, neutral ramps, and one-click CSS token export.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/15">
+            <a href="palette-lab.html" class="text-sm font-semibold underline underline-offset-4 hover:opacity-80">
+              Launch Palette Lab →
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: Python Automation -->
+        <article class="rounded-2xl p-6 sm:p-7 theme-surface theme-border border flex flex-col justify-between shadow-sm"
+                 style="background-color: var(--card-bg); border-color: var(--neutral-200);">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--muted-text);">
+              Automation
+            </span>
+            <h3 class="text-xl font-bold mb-2">Python Workflow Scripts</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--muted-text);">
+              Small, practical Python utilities for automating repetitive operational tasks, data cleanup, and personal productivity.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 theme-border border-t text-xs font-mono"
+               style="border-color: var(--neutral-200); color: var(--muted-text);">
+            Status: Active exploration
+          </div>
+        </article>
+
+        <!-- Project 3: Financial Markets -->
+        <article class="rounded-2xl p-6 sm:p-7 theme-surface theme-border border flex flex-col justify-between shadow-sm"
+                 style="background-color: var(--card-bg); border-color: var(--neutral-200);">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--muted-text);">
+              Research
+            </span>
+            <h3 class="text-xl font-bold mb-2">Market &amp; Systems Notes</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--muted-text);">
+              Ongoing study of financial markets, risk management, and structured decision-making frameworks.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 theme-border border-t text-xs font-mono"
+               style="border-color: var(--neutral-200); color: var(--muted-text);">
+            Status: Ongoing
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         NOTES SECTION
+         ======================================================================= -->
+    <section id="notes" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+      <div class="mb-6">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--accent-cta);">
+          Notes
+        </span>
+        <h2 class="text-2xl font-bold tracking-tight">Recent Notes</h2>
+      </div>
+
+      <div class="space-y-4">
+        <article class="rounded-xl p-5 theme-surface theme-border border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+                 style="background-color: var(--card-bg); border-color: var(--neutral-200);">
+          <div>
+            <h3 class="text-base font-semibold">Designing with a 60-30-10 Color Discipline</h3>
+            <p class="text-sm mt-1" style="color: var(--muted-text);">
+              Separating primary reading surfaces, structural containers, and concentrated action accents keeps interfaces calm and legible.
+            </p>
+          </div>
+          <a href="palette-lab.html" class="text-xs font-semibold shrink-0 underline underline-offset-4" style="color: var(--accent-cta);">
+            Try it in Palette Lab →
+          </a>
+        </article>
+
+        <article class="rounded-xl p-5 theme-surface theme-border border"
+                 style="background-color: var(--card-bg); border-color: var(--neutral-200);">
+          <h3 class="text-base font-semibold">Signal Over Noise in Operations</h3>
+          <p class="text-sm mt-1" style="color: var(--muted-text);">
+            Good operational systems make the right next step obvious without extra clutter.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CONTACT SECTION
+         ======================================================================= -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
+      <div class="rounded-2xl p-6 sm:p-8 theme-surface theme-border border-l-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"
+           style="background-color: var(--card-bg); border-color: var(--neutral-200); border-left-color: var(--accent-cta);">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--accent-cta);">
+            Contact
+          </span>
+          <h2 class="text-2xl font-bold tracking-tight mb-2">Let's Connect</h2>
+          <p class="text-sm" style="color: var(--muted-text);">
+            Always open to talking about operations, systems, automation, or design.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="mailto:ben@benbeaver.net"
+             class="px-4 py-2.5 rounded-lg text-sm font-semibold transition hover:opacity-90"
+             style="background-color: var(--accent-cta); color: var(--text-on-accent);">
+            ben@benbeaver.net
+          </a>
+          <a href="https://benbeaver.net"
+             class="px-4 py-2.5 rounded-lg text-sm font-semibold theme-border border transition hover:opacity-80"
+             style="border-color: var(--neutral-300); color: var(--text-on-primary);">
+            benbeaver.net
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="theme-structural"
+          style="background-color: var(--structural-secondary); color: var(--text-on-structural);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <p class="font-bold text-base">Benjamin Anthony Beaver II</p>
+        <p class="text-xs opacity-80 mt-1">Operations &amp; Systems · benbeaver.net</p>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-medium opacity-90">
+        <a href="#about" class="underline underline-offset-4 hover:opacity-100">About</a>
+        <span>·</span>
+        <a href="#projects" class="underline underline-offset-4 hover:opacity-100">Projects</a>
+        <span>·</span>
+        <a href="palette-lab.html" class="underline underline-offset-4 hover:opacity-100">Palette Lab</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const THEMES = [
+      { id: 'acoustic-timber', label: '1. Acoustic Timber', fullName: 'Acoustic Timber & Studio Cream', primary: '#F7F4EF', structural: '#8C583A', accent: '#5E3A87' },
+      { id: 'utility-cobalt', label: '2. Utility Cobalt', fullName: 'Utility Cobalt & Chalk', primary: '#F8FAFC', structural: '#DCE4EE', accent: '#1B4FD8' },
+      { id: 'field-cooler', label: '3. Field Cooler', fullName: 'Field Cooler & Slate Iron (Dark)', primary: '#14171A', structural: '#22272D', accent: '#E04848' },
+      { id: 'safety-tee', label: '4. Safety Tee', fullName: 'Safety Tee & Denim Transit', primary: '#F6F5F2', structural: '#2F3E52', accent: '#C84B00' },
+      { id: 'apothecary-amber', label: '5. Apothecary Amber', fullName: 'Apothecary Amber & Drywall', primary: '#F5F2EC', structural: '#E6DEC8', accent: '#9A6700' },
+      { id: 'red-line', label: '6. Red-Line Signal', fullName: 'Red-Line Signal & Steel', primary: '#F4F5F7', structural: '#2B333E', accent: '#B91C1C' },
+      { id: 'monospace-ledger', label: '7. Monospace Ledger', fullName: 'Monospace Ledger & Grain', primary: '#FFFFFF', structural: '#ECEAE4', accent: '#1F4E78' }
+    ];
+
+    let activeTheme = THEMES[0];
+
+    function buildSwitcherButtons() {
+      const container = document.getElementById('switcher-buttons');
+      container.innerHTML = '';
+
+      THEMES.forEach(theme => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'switcher-btn flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition hover:opacity-90';
+        btn.setAttribute('data-target-theme', theme.id);
+        btn.setAttribute('aria-pressed', theme.id === activeTheme.id ? 'true' : 'false');
+        btn.style.backgroundColor = 'var(--card-bg)';
+        btn.style.borderColor = 'var(--neutral-300)';
+        btn.style.color = 'var(--text-on-primary)';
+
+        btn.innerHTML = `
+          <span class="flex -space-x-1" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full ring-1 ring-black/15" style="background-color:${theme.primary}"></span>
+            <span class="w-2.5 h-2.5 rounded-full ring-1 ring-black/15" style="background-color:${theme.structural}"></span>
+            <span class="w-2.5 h-2.5 rounded-full ring-1 ring-black/15" style="background-color:${theme.accent}"></span>
+          </span>
+          <span class="whitespace-nowrap">${theme.label}</span>
+        `;
+
+        btn.addEventListener('click', () => setTheme(theme.id));
+        container.appendChild(btn);
+      });
+    }
+
+    function setTheme(themeId) {
+      const theme = THEMES.find(t => t.id === themeId);
+      if (!theme) return;
+      activeTheme = theme;
+
+      document.documentElement.setAttribute('data-theme', theme.id);
+      try { localStorage.setItem('benbeaver-theme', theme.id); } catch (e) {}
+
+      document.querySelectorAll('.switcher-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-target-theme') === theme.id ? 'true' : 'false');
+      });
+
+      document.getElementById('active-theme-meta').textContent = theme.fullName;
+    }
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem('benbeaver-theme'); } catch (e) { return null; }
+    })();
+    buildSwitcherButtons();
+    setTheme(savedTheme || 'acoustic-timber');
+  </script>
+</body>
+</html>

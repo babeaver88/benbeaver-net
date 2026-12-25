@@ -27,6 +27,8 @@ Personal homepage and Brand & Web Palette Lab for **Benjamin Anthony Beaver II**
 Upload updated HTML files to Cloud Storage with `no-cache` headers so changes appear immediately:
 
 ```bash
-cd /Users/sentinel/coding/html
+cd /Users/sentinel/coding/benbeaver-net
 gcloud storage cp index.html palette-lab.html gs://www.benbeaver.net/ --cache-control="no-cache, max-age=0"
 ```
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full systems and sites diagram.

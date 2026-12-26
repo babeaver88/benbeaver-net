@@ -41,3 +41,8 @@ flowchart LR
 | **Source Control** | GitHub (`benbeaver-net`) | Version history, backup, and documentation |
 | **Static Origin** | Google Cloud Storage (`gs://www.benbeaver.net`) | Stores and serves `index.html` and `palette-lab.html` over HTTP |
 | **DNS & Edge** | Cloudflare (Free) | Terminates HTTPS (`Flexible`), enforces `Always Use HTTPS`, and redirects apex `benbeaver.net` → `https://www.benbeaver.net` |
+| **Email Routing** | Cloudflare Email Routing | Forwards domain email (`ben@benbeaver.net`) → `babeaver88@gmail.com` |
+
+## Current Status & Open Issues
+
+- **HTTPS / Redirect Pending**: `dig` is still returning `c.storage.googleapis.com` instead of Cloudflare proxy IPs, so the HTTPS certificate and apex redirect are not active yet (nameserver propagation or proxy settings may still be settling).
